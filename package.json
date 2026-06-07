@@ -1,0 +1,16 @@
+{
+  "name": "browstar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/dev-server.ts",
+    "build": "bun run clean && bun build index.html --outdir dist --target browser --minify",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "latest"
+  }
+}
