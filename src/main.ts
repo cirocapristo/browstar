@@ -55,6 +55,10 @@ type Bullet = {
   isShard: boolean;
   bouncesLeft: number;
   homing: boolean;
+  lobTime?: number;
+  lobDuration?: number;
+  fuseTime?: number;
+  fuseDuration?: number;
 };
 
 type RectZone = {
@@ -202,7 +206,19 @@ type CharacterName =
   | "Meteorito"
   | "Granito"
   | "Plasma"
-  | "Espectro";
+  | "Espectro"
+  | "Soldado"
+  | "Medico"
+  | "Ingeniera"
+  | "Piloto"
+  | "Vaquero"
+  | "Pirata"
+  | "Gladiador"
+  | "Boxeador"
+  | "Cazador"
+  | "Alquimista"
+  | "Artillero"
+  | "Centurion";
 
 type CharacterRarity = "Especial" | "Superespecial" | "Epico" | "Mitico" | "Legendario";
 type SkinName = "Basica" | "Oscura" | "Dorada" | "Neon";
@@ -332,6 +348,7 @@ const browballRespawnSeconds = 5;
 const heistBoxHealth = 1800;
 const bushVisionRadius = 260;
 const maxCharacterLevel = 11;
+const characterPrestigeTrophies = 1000;
 const maxAmmo = 3;
 const reloadSecondsPerAmmo = 1;
 const ultimateChargePerKill = 1;
@@ -1592,6 +1609,174 @@ const characters: Character[] = [
     spread: 0,
     description: "Golpe invisible",
   },
+  {
+    name: "Soldado",
+    color: "#4d7c0f",
+    maxHealth: 128,
+    speed: 350,
+    bulletDamage: 25,
+    bulletSpeed: 870,
+    bulletLife: 0.86,
+    bulletRadius: 7,
+    attackCooldown: 0.24,
+    bulletCount: 1,
+    spread: 0,
+    description: "Rifle tactico",
+  },
+  {
+    name: "Medico",
+    color: "#f43f5e",
+    maxHealth: 112,
+    speed: 365,
+    bulletDamage: 18,
+    bulletSpeed: 760,
+    bulletLife: 0.9,
+    bulletRadius: 7,
+    attackCooldown: 0.28,
+    bulletCount: 2,
+    spread: 0.1,
+    description: "Disparo de apoyo",
+  },
+  {
+    name: "Ingeniera",
+    color: "#f59e0b",
+    maxHealth: 134,
+    speed: 325,
+    bulletDamage: 21,
+    bulletSpeed: 820,
+    bulletLife: 0.82,
+    bulletRadius: 8,
+    attackCooldown: 0.18,
+    bulletCount: 1,
+    spread: 0,
+    description: "Herramienta laser",
+  },
+  {
+    name: "Piloto",
+    color: "#38bdf8",
+    maxHealth: 96,
+    speed: 515,
+    bulletDamage: 16,
+    bulletSpeed: 940,
+    bulletLife: 0.58,
+    bulletRadius: 5,
+    attackCooldown: 0.16,
+    bulletCount: 2,
+    spread: 0.16,
+    description: "Maniobra rapida",
+  },
+  {
+    name: "Vaquero",
+    color: "#b45309",
+    maxHealth: 104,
+    speed: 375,
+    bulletDamage: 46,
+    bulletSpeed: 1040,
+    bulletLife: 0.74,
+    bulletRadius: 5,
+    attackCooldown: 0.58,
+    bulletCount: 1,
+    spread: 0,
+    description: "Revolver preciso",
+  },
+  {
+    name: "Pirata",
+    color: "#0f766e",
+    maxHealth: 142,
+    speed: 310,
+    bulletDamage: 30,
+    bulletSpeed: 620,
+    bulletLife: 0.9,
+    bulletRadius: 12,
+    attackCooldown: 0.5,
+    bulletCount: 2,
+    spread: 0.18,
+    description: "Canones cortos",
+  },
+  {
+    name: "Gladiador",
+    color: "#b91c1c",
+    maxHealth: 180,
+    speed: 285,
+    bulletDamage: 44,
+    bulletSpeed: 560,
+    bulletLife: 0.52,
+    bulletRadius: 12,
+    attackCooldown: 0.54,
+    bulletCount: 1,
+    spread: 0,
+    description: "Lanza de arena",
+  },
+  {
+    name: "Boxeador",
+    color: "#ef4444",
+    maxHealth: 165,
+    speed: 400,
+    bulletDamage: 38,
+    bulletSpeed: 520,
+    bulletLife: 0.36,
+    bulletRadius: 14,
+    attackCooldown: 0.3,
+    bulletCount: 2,
+    spread: 0.26,
+    description: "Combo cercano",
+  },
+  {
+    name: "Cazador",
+    color: "#166534",
+    maxHealth: 102,
+    speed: 390,
+    bulletDamage: 54,
+    bulletSpeed: 1120,
+    bulletLife: 1,
+    bulletRadius: 5,
+    attackCooldown: 0.7,
+    bulletCount: 1,
+    spread: 0,
+    description: "Tiro de caza",
+  },
+  {
+    name: "Alquimista",
+    color: "#8b5cf6",
+    maxHealth: 108,
+    speed: 345,
+    bulletDamage: 15,
+    bulletSpeed: 710,
+    bulletLife: 1.18,
+    bulletRadius: 8,
+    attackCooldown: 0.24,
+    bulletCount: 3,
+    spread: 0.16,
+    description: "Pociones toxicas",
+  },
+  {
+    name: "Artillero",
+    color: "#475569",
+    maxHealth: 156,
+    speed: 270,
+    bulletDamage: 24,
+    bulletSpeed: 720,
+    bulletLife: 0.95,
+    bulletRadius: 10,
+    attackCooldown: 0.42,
+    bulletCount: 4,
+    spread: 0.12,
+    description: "Salva pesada",
+  },
+  {
+    name: "Centurion",
+    color: "#d97706",
+    maxHealth: 205,
+    speed: 245,
+    bulletDamage: 35,
+    bulletSpeed: 600,
+    bulletLife: 0.78,
+    bulletRadius: 11,
+    attackCooldown: 0.5,
+    bulletCount: 1,
+    spread: 0,
+    description: "Escudo imperial",
+  },
 ];
 
 const characterRanking: CharacterName[] = [
@@ -1615,23 +1800,29 @@ const characterRanking: CharacterName[] = [
   "Ninja",
   "Sombra",
   "Fang",
+  "Piloto",
   "Nox",
   "Raptor",
   "Mercurio",
   "Turbo",
   "Blitz",
+  "Soldado",
   "Echo",
   "Curix",
+  "Medico",
   "Glacial",
   "Nautic",
   "Boreal",
   "Prisma",
   "Lobo",
+  "Robot",
   "Duna",
   "Aqua",
   "Flor",
+  "Venus",
   "Poseidon",
   "Vortex",
+  "Ingeniera",
   "Nebula",
   "Plasma",
   "Rune",
@@ -1644,37 +1835,45 @@ const characterRanking: CharacterName[] = [
   "Mantis",
   "Lanza",
   "Escorpion",
+  "Alquimista",
   "Inferno",
   "Medusa",
   "Zenit",
   "Quasar",
   "Orion",
   "Arquero",
+  "Vaquero",
   "Cactus",
   "Boomer",
   "Mira",
   "Bala",
+  "Cazador",
   "Muro",
   "Vampiro",
   "Kraken",
   "Tiburon",
+  "Pirata",
   "Dinamita",
   "Cristal",
   "Hielo",
   "Onix",
   "Magma",
   "Ferro",
+  "Boxeador",
   "Minero",
   "Paladin",
   "Bunker",
   "Titan",
   "Tortuga",
   "Martillo",
+  "Artillero",
   "Terra",
   "Samurai",
+  "Gladiador",
   "Fenix",
   "Golem",
   "Guardian",
+  "Centurion",
   "Obsidiana",
   "Meteorito",
   "Granito",
@@ -1805,7 +2004,7 @@ const unlockedPetCharacterNames = new Set<CharacterName>();
 let selectedPetCharacterName: CharacterName | undefined;
 let difficultyMenuOpen = false;
 let characterMenuOpen = false;
-let trophies = 0;
+const characterTrophies = new Map<CharacterName, number>(characters.map((character) => [character.name, 0]));
 let coins = 0;
 let rewardedTrophySteps = 0;
 let finalPlacement: number | undefined;
@@ -2859,8 +3058,10 @@ function canPetMoveTo(position: Vector): boolean {
 }
 
 function applyTrophyChange(change: number): void {
-  trophies = Math.max(0, trophies + change);
-  const trophySteps = Math.floor(trophies / 50);
+  const currentCharacterTrophies = getCharacterTrophies(selectedCharacter.name);
+  characterTrophies.set(selectedCharacter.name, Math.max(0, currentCharacterTrophies + change));
+
+  const trophySteps = Math.floor(getTotalTrophies() / 50);
   if (trophySteps > rewardedTrophySteps) {
     coins += (trophySteps - rewardedTrophySteps) * 100;
     rewardedTrophySteps = trophySteps;
@@ -3450,27 +3651,33 @@ function updateBots(deltaTime: number): void {
       y: target.position.y - bot.position.y,
     };
     const targetDistance = Math.hypot(toTarget.x, toTarget.y);
-    const direction = normalize(toTarget);
+    const directDirection = normalize(toTarget);
+    const navigationTarget = getBotNavigationTarget(bot, target.position);
+    const direction = normalize({
+      x: navigationTarget.x - bot.position.x,
+      y: navigationTarget.y - bot.position.y,
+    });
     const strafe = { x: -direction.y, y: direction.x };
+    const pathBlocked = navigationTarget.x !== target.position.x || navigationTarget.y !== target.position.y;
     const desiredDistance = isHeistBox(target)
-      ? targetDistance > (isMeleeFighter(bot) ? 120 : 430)
+      ? pathBlocked || targetDistance > (isMeleeFighter(bot) ? 120 : 430)
         ? 1
         : targetDistance < 220
           ? -0.25
           : 0
       : isMeleeFighter(bot)
-        ? targetDistance > 105
+        ? pathBlocked || targetDistance > 105
           ? 1
           : targetDistance < 70
             ? -1
             : 0
-        : targetDistance > 380
+        : pathBlocked || targetDistance > 380
           ? 1
           : targetDistance < 240
             ? -1
             : 0;
 
-    bot.aim = direction;
+    bot.aim = directDirection;
     bot.avoidTimer = Math.max(0, bot.avoidTimer - deltaTime);
     const baseInput = {
       x: direction.x * desiredDistance + strafe.x * Math.sin(performance.now() / 600 + bot.id) * 0.55,
@@ -3498,7 +3705,7 @@ function updateBots(deltaTime: number): void {
     collectMedkit(bot);
 
     const attackRange = isMeleeFighter(bot) ? 150 : 650;
-    if (targetDistance < attackRange && bot.cooldown === 0 && bot.ammo > 0) {
+    if (!pathBlocked && targetDistance < attackRange && bot.cooldown === 0 && bot.ammo > 0) {
       attack(bot, "bot");
       bot.ammo -= 1;
       bot.cooldown = bot.attackCooldown + Math.random() * 0.22;
@@ -3517,9 +3724,10 @@ function searchForHiddenTarget(bot: Fighter, deltaTime: number): void {
     bot.searchTarget = chooseSearchTarget(bot);
   }
 
+  const navigationTarget = getBotNavigationTarget(bot, bot.searchTarget);
   const direction = normalize({
-    x: bot.searchTarget.x - bot.position.x,
-    y: bot.searchTarget.y - bot.position.y,
+    x: navigationTarget.x - bot.position.x,
+    y: navigationTarget.y - bot.position.y,
   });
   bot.aim = direction;
   bot.avoidTimer = Math.max(0, bot.avoidTimer - deltaTime);
@@ -3612,18 +3820,151 @@ function canSeeTarget(bot: Fighter, target: Fighter): boolean {
   return botBush === targetBush;
 }
 
+function getBotNavigationTarget(bot: Fighter, targetPosition: Vector): Vector {
+  const blockingObstacle = findBlockingObstacle(bot.position, targetPosition, bot.radius + 34);
+  if (!blockingObstacle) return targetPosition;
+
+  return chooseObstacleBypassPoint(bot, targetPosition, blockingObstacle);
+}
+
+function findBlockingObstacle(start: Vector, target: Vector, margin: number): Obstacle | undefined {
+  let nearestObstacle: Obstacle | undefined;
+  let nearestDistance = Infinity;
+
+  for (const obstacle of obstacles) {
+    const expanded = expandRect(obstacle, margin);
+    if (!lineIntersectsRect(start, target, expanded)) continue;
+
+    const obstacleCenter = {
+      x: obstacle.x + obstacle.width / 2,
+      y: obstacle.y + obstacle.height / 2,
+    };
+    const obstacleDistance = distance(start, obstacleCenter);
+    if (obstacleDistance < nearestDistance) {
+      nearestObstacle = obstacle;
+      nearestDistance = obstacleDistance;
+    }
+  }
+
+  return nearestObstacle;
+}
+
+function chooseObstacleBypassPoint(bot: Fighter, targetPosition: Vector, obstacle: Obstacle): Vector {
+  const margin = bot.radius + 74;
+  const left = obstacle.x - margin;
+  const right = obstacle.x + obstacle.width + margin;
+  const top = obstacle.y - margin;
+  const bottom = obstacle.y + obstacle.height + margin;
+  const centerX = obstacle.x + obstacle.width / 2;
+  const centerY = obstacle.y + obstacle.height / 2;
+  const candidates = [
+    { x: left, y: top },
+    { x: right, y: top },
+    { x: left, y: bottom },
+    { x: right, y: bottom },
+    { x: centerX, y: top },
+    { x: centerX, y: bottom },
+    { x: left, y: centerY },
+    { x: right, y: centerY },
+  ].map((candidate) => ({
+    x: clamp(candidate.x, bot.radius, world.width - bot.radius),
+    y: clamp(candidate.y, bot.radius, world.height - bot.radius),
+  }));
+
+  let bestCandidate: Vector | undefined;
+  let bestScore = Infinity;
+
+  for (const candidate of candidates) {
+    if (!isBotWaypointClear(candidate, bot.radius + 8)) continue;
+
+    const routeStillBlocked = Boolean(findBlockingObstacle(bot.position, candidate, bot.radius + 8));
+    const nextLegBlocked = Boolean(findBlockingObstacle(candidate, targetPosition, bot.radius + 8));
+    const score =
+      distance(bot.position, candidate) +
+      distance(candidate, targetPosition) +
+      (routeStillBlocked ? 650 : 0) +
+      (nextLegBlocked ? 180 : 0);
+
+    if (score < bestScore) {
+      bestCandidate = candidate;
+      bestScore = score;
+    }
+  }
+
+  if (bestCandidate) return bestCandidate;
+
+  const toTarget = normalize({
+    x: targetPosition.x - bot.position.x,
+    y: targetPosition.y - bot.position.y,
+  });
+  return {
+    x: clamp(bot.position.x - toTarget.y * 180, bot.radius, world.width - bot.radius),
+    y: clamp(bot.position.y + toTarget.x * 180, bot.radius, world.height - bot.radius),
+  };
+}
+
+function isBotWaypointClear(position: Vector, radius: number): boolean {
+  if (obstacles.some((obstacle) => circleRectCollision(position, radius, obstacle))) return false;
+  if (heistBoxes.some((box) => box.health > 0 && circleRectCollision(position, radius, getHeistBoxRect(box)))) return false;
+  return true;
+}
+
+function expandRect(rect: RectZone, margin: number): RectZone {
+  return {
+    x: rect.x - margin,
+    y: rect.y - margin,
+    width: rect.width + margin * 2,
+    height: rect.height + margin * 2,
+  };
+}
+
+function lineIntersectsRect(start: Vector, end: Vector, rect: RectZone): boolean {
+  const direction = {
+    x: end.x - start.x,
+    y: end.y - start.y,
+  };
+  let minTime = 0;
+  let maxTime = 1;
+
+  const clip = (axisStart: number, axisDirection: number, min: number, max: number): boolean => {
+    if (Math.abs(axisDirection) < 0.0001) return axisStart >= min && axisStart <= max;
+
+    const first = (min - axisStart) / axisDirection;
+    const second = (max - axisStart) / axisDirection;
+    const entry = Math.min(first, second);
+    const exit = Math.max(first, second);
+    minTime = Math.max(minTime, entry);
+    maxTime = Math.min(maxTime, exit);
+    return minTime <= maxTime;
+  };
+
+  return clip(start.x, direction.x, rect.x, rect.x + rect.width) && clip(start.y, direction.y, rect.y, rect.y + rect.height);
+}
+
 function updateBullets(deltaTime: number): void {
   const nextBullets: Bullet[] = [];
 
   for (const bullet of bullets) {
     bullet.life -= deltaTime;
+    if (isLobbedBullet(bullet)) {
+      bullet.lobTime = Math.min(bullet.lobDuration, bullet.lobTime + deltaTime);
+    }
+    if (isLandedFuseBullet(bullet)) {
+      bullet.fuseTime = Math.max(0, bullet.fuseTime - deltaTime);
+    }
     updateHomingBullet(bullet, deltaTime);
     bullet.position.x += bullet.velocity.x * deltaTime;
     bullet.position.y += bullet.velocity.y * deltaTime;
 
-    const hitObstacle = obstacles.find((obstacle) => circleRectCollision(bullet.position, bullet.radius, obstacle));
+    if (isLobbedBullet(bullet) && hasLobbedBulletLanded(bullet)) {
+      bullet.velocity = { x: 0, y: 0 };
+      bullet.lobTime = bullet.lobDuration;
+    }
+
+    const hitObstacle = isLobbedBomb(bullet) ? undefined : obstacles.find((obstacle) => circleRectCollision(bullet.position, bullet.radius, obstacle));
 
     if (
+      hasFuseBulletExpired(bullet) ||
       bullet.life <= 0 ||
       bullet.position.x < 0 ||
       bullet.position.x > world.width ||
@@ -3633,6 +3974,11 @@ function updateBullets(deltaTime: number): void {
       if (bullet.explosionRadius > 0) explodeBullet(bullet);
       if (bullet.splitOnEnd) splitCactusBullet(bullet);
       burst(bullet.position, bullet.color, 5);
+      continue;
+    }
+
+    if (isLobbedBulletAirborne(bullet) || isLandedFuseBullet(bullet)) {
+      nextBullets.push(bullet);
       continue;
     }
 
@@ -3892,6 +4238,46 @@ function removeDefeatedBots(killer?: Fighter): void {
 
 function getFighterById(id: number): Fighter | undefined {
   return [player, ...bots].find((fighter) => fighter.id === id);
+}
+
+function isLobbedBomb(bullet: Bullet): boolean {
+  const owner = getFighterById(bullet.ownerId);
+  return owner?.name === "Alquimista" || owner?.name === "Dinamita";
+}
+
+function isDynamiteBomb(bullet: Bullet): boolean {
+  return getFighterById(bullet.ownerId)?.name === "Dinamita";
+}
+
+function isLobbedBullet(bullet: Bullet): bullet is Bullet & { lobTime: number; lobDuration: number } {
+  return bullet.lobTime !== undefined && bullet.lobDuration !== undefined;
+}
+
+function isLobbedBulletAirborne(bullet: Bullet): boolean {
+  return isLobbedBullet(bullet) && bullet.lobTime < bullet.lobDuration;
+}
+
+function hasLobbedBulletLanded(bullet: Bullet): boolean {
+  return isLobbedBullet(bullet) && bullet.lobTime >= bullet.lobDuration;
+}
+
+function isLandedFuseBullet(bullet: Bullet): bullet is Bullet & { fuseTime: number } {
+  return hasLobbedBulletLanded(bullet) && bullet.fuseTime !== undefined && bullet.fuseTime > 0;
+}
+
+function hasFuseBulletExpired(bullet: Bullet): boolean {
+  return hasLobbedBulletLanded(bullet) && bullet.fuseTime !== undefined && bullet.fuseTime <= 0;
+}
+
+function getLobbedBulletHeight(bullet: Bullet): number {
+  if (!isLobbedBullet(bullet)) return 0;
+
+  const progress = clamp(bullet.lobTime / bullet.lobDuration, 0, 1);
+  return Math.sin(progress * Math.PI) * 92;
+}
+
+function getFuseProgress(bullet: Bullet & { fuseTime: number }): number {
+  return clamp(1 - bullet.fuseTime / (bullet.fuseDuration ?? 1), 0, 1);
 }
 
 function chargeUltimate(fighter: Fighter, amount: number): void {
@@ -4300,6 +4686,9 @@ function updateSlashes(deltaTime: number): void {
 function shoot(fighter: Fighter, owner: "player" | "bot"): void {
   const baseAngle = Math.atan2(fighter.aim.y, fighter.aim.x);
   const middle = (fighter.bulletCount - 1) / 2;
+  const throwsAlchemyBombs = fighter.name === "Alquimista";
+  const throwsDynamiteBombs = fighter.name === "Dinamita";
+  const throwsLobbedBombs = throwsAlchemyBombs || throwsDynamiteBombs;
 
   for (let index = 0; index < fighter.bulletCount; index += 1) {
     const angle = baseAngle + (index - middle) * fighter.spread;
@@ -4315,14 +4704,18 @@ function shoot(fighter: Fighter, owner: "player" | "bot"): void {
         y: fighter.position.y + direction.y * (fighter.radius + 12),
       },
       velocity: {
-        x: direction.x * fighter.bulletSpeed,
-        y: direction.y * fighter.bulletSpeed,
+        x: direction.x * fighter.bulletSpeed * (throwsLobbedBombs ? 0.82 : 1),
+        y: direction.y * fighter.bulletSpeed * (throwsLobbedBombs ? 0.82 : 1),
       },
-      radius: fighter.bulletRadius + (playerBuffie === "Bala grande" ? 2 : 0),
-      damage: fighter.bulletDamage * (critical ? 1.8 : 1),
-      life: fighter.bulletLife * (playerBuffie === "Alcance" ? 1.25 : 1),
+      radius: fighter.bulletRadius + (throwsLobbedBombs ? 3 : 0) + (playerBuffie === "Bala grande" ? 2 : 0),
+      damage: fighter.bulletDamage * (throwsAlchemyBombs ? 0.75 : throwsDynamiteBombs ? 0.7 : 1) * (critical ? 1.8 : 1),
+      life: (throwsLobbedBombs ? 2 : fighter.bulletLife) * (playerBuffie === "Alcance" ? 1.25 : 1),
       color:
-        fighter.name === "Kobra"
+        throwsAlchemyBombs
+          ? "#b6f542"
+          : throwsDynamiteBombs
+            ? "#ef4444"
+            : fighter.name === "Kobra"
           ? "#58d68d"
           : fighter.name === "Jade"
             ? "#2a9d8f"
@@ -4332,14 +4725,16 @@ function shoot(fighter: Fighter, owner: "player" | "bot"): void {
                 ? "#ffe66d"
                 : "#ff5c8a",
       breaksWalls: fighter.name === "Boomer" || playerBuffie === "Rompe muros",
-      poisonDuration: fighter.name === "Kobra" || playerBuffie === "Veneno" ? 3 : 0,
-      poisonDamagePerSecond: fighter.name === "Kobra" || playerBuffie === "Veneno" ? Math.max(5, fighter.bulletDamage * 0.45) : 0,
-      explosionRadius: fighter.name === "Nova" || playerBuffie === "Explosivo" ? 150 : 0,
-      explosionDamage: fighter.name === "Nova" || playerBuffie === "Explosivo" ? 72 : 0,
+      poisonDuration: fighter.name === "Kobra" || throwsAlchemyBombs || playerBuffie === "Veneno" ? 3 : 0,
+      poisonDamagePerSecond:
+        fighter.name === "Kobra" || throwsAlchemyBombs || playerBuffie === "Veneno" ? Math.max(5, fighter.bulletDamage * (throwsAlchemyBombs ? 0.55 : 0.45)) : 0,
+      explosionRadius: throwsAlchemyBombs ? 135 : throwsDynamiteBombs ? 150 : fighter.name === "Nova" || playerBuffie === "Explosivo" ? 150 : 0,
+      explosionDamage: throwsAlchemyBombs ? fighter.bulletDamage * 1.55 : throwsDynamiteBombs ? fighter.bulletDamage * 1.75 : fighter.name === "Nova" || playerBuffie === "Explosivo" ? 72 : 0,
       splitOnEnd: fighter.name === "Cactus",
       isShard: false,
       bouncesLeft: fighter.name === "Echo" || playerBuffie === "Rebote" ? 3 : 0,
       homing: fighter.name === "Jade",
+      ...(throwsLobbedBombs ? { lobTime: 0, lobDuration: 0.82, fuseTime: throwsDynamiteBombs ? 0.55 : 1, fuseDuration: throwsDynamiteBombs ? 0.55 : 1 } : {}),
     });
 
     if (playerBuffie === "Robo vida") {
@@ -4472,6 +4867,7 @@ function drawStartScreen(): void {
   context.save();
   context.translate(width / 2, height / 2 - 76);
   drawCharacterPortrait(selectedCharacter, 0, 0, 2.35, false);
+  drawSelectedCharacterTrophyBadge(height < 560 ? -112 : -150);
   context.fillStyle = "#ffffff";
   context.font = "900 42px Inter, system-ui, sans-serif";
   context.textAlign = "center";
@@ -4813,11 +5209,14 @@ function drawCharacterScreen(): void {
   context.fillStyle = getRarityColor(getCharacterRarity(selectedCharacter.name));
   context.font = "800 14px Inter, system-ui, sans-serif";
   context.fillText(`${getCharacterRarity(selectedCharacter.name)} · Nivel ${getCharacterLevel(selectedCharacter.name)}/${maxCharacterLevel}`, width / 2, portraitY + 160);
+  context.fillStyle = "#f7d36b";
+  context.font = "900 15px Inter, system-ui, sans-serif";
+  context.fillText(getCharacterTrophyStatus(selectedCharacter.name), width / 2, portraitY + 182);
 
   upgradeButton.width = Math.min(220, width - 48);
   upgradeButton.height = 42;
   upgradeButton.x = width / 2 - upgradeButton.width / 2;
-  upgradeButton.y = portraitY + 178;
+  upgradeButton.y = portraitY + 200;
   const canUpgrade = canUpgradeCharacter(selectedCharacter);
   const upgradeLabel =
     getCharacterLevel(selectedCharacter.name) >= maxCharacterLevel
@@ -4826,7 +5225,7 @@ function drawCharacterScreen(): void {
         ? "Subir nivel · 300"
         : "Bloqueado";
   drawMenuButton(upgradeButton, upgradeLabel, canUpgrade ? "#2fbc66" : "#4b5563", "#ffffff", 15);
-  drawSkinOptions(portraitY + 228);
+  drawSkinOptions(portraitY + 250);
 
   const compactGrid = width < 620;
   const columns = 3;
@@ -4835,7 +5234,7 @@ function drawCharacterScreen(): void {
   const optionHeight = compactGrid ? 44 : 54;
   const gridWidth = columns * optionWidth + (columns - 1) * gap;
   const startX = Math.max(18, (width - gridWidth) / 2);
-  const startY = compactGrid ? Math.min(344, portraitY + 268) : Math.min(height - 300, portraitY + 276);
+  const startY = compactGrid ? Math.min(366, portraitY + 290) : Math.min(height - 300, portraitY + 298);
   const visibleHeight = Math.max(100, height - startY - 18);
   const totalRows = Math.ceil(characterOptionButtons.length / columns);
   const totalGridHeight = totalRows * optionHeight + Math.max(0, totalRows - 1) * gap;
@@ -4882,7 +5281,7 @@ function drawCharacterScreen(): void {
     context.fillStyle = unlocked ? getRarityColor(getCharacterRarity(button.character.name)) : "#cbd0d8";
     context.font = `600 ${compactGrid ? 9 : 10}px Inter, system-ui, sans-serif`;
     context.fillText(
-      unlocked ? `Nv ${getCharacterLevel(button.character.name)}/${maxCharacterLevel}` : `${getRequiredTrophies(button.character)} copas`,
+      unlocked ? getCompactCharacterProgress(button.character.name) : `${getRequiredTrophies(button.character)} copas`,
       button.x + (compactGrid ? 36 : 52),
       button.y + (compactGrid ? 35 : 48),
     );
@@ -5371,34 +5770,94 @@ function drawCharacterBody(name: CharacterName, color: string, inGame: boolean, 
 function drawHumanBody(color: string, inGame: boolean, walkPhase: number): void {
   const armSwing = walkPhase * 9;
   const legSwing = walkPhase * 10;
+  const shadowColor = shadeColor(color, -0.32);
+  const highlightColor = shadeColor(color, 0.22);
+  const skinColor = "#f1c39a";
+  const hairColor = shadeColor(color, -0.58);
 
-  context.fillStyle = color;
-  roundedRect(-14, -4, 28, 36, 10);
-  context.fill();
+  context.save();
 
-  context.beginPath();
-  context.arc(0, -22, 18, 0, Math.PI * 2);
-  context.fill();
-
-  context.strokeStyle = color;
+  context.strokeStyle = shadowColor;
   context.lineWidth = 8;
   context.lineCap = "round";
+  context.beginPath();
+  context.moveTo(-8, 26);
+  context.lineTo(-17, 43 - legSwing);
+  context.moveTo(8, 26);
+  context.lineTo(17, 43 + legSwing);
+  context.stroke();
+
+  context.fillStyle = "#1f2937";
+  context.beginPath();
+  context.ellipse(-17, 44 - legSwing, 8, 4, 0, 0, Math.PI * 2);
+  context.ellipse(17, 44 + legSwing, 8, 4, 0, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = color;
+  roundedRect(-15, -4, 30, 34, 9);
+  context.fill();
+
+  context.fillStyle = highlightColor;
+  roundedRect(-10, -1, 12, 27, 6);
+  context.fill();
+
+  context.fillStyle = "rgba(255, 255, 255, 0.22)";
+  roundedRect(-9, 2, 5, 20, 3);
+  context.fill();
+
+  context.strokeStyle = shadowColor;
+  context.lineWidth = 7;
   context.beginPath();
   context.moveTo(-13, 5);
   context.lineTo(-28, 17 + armSwing);
   context.moveTo(13, 5);
   context.lineTo(28, 17 - armSwing);
-  context.moveTo(-8, 28);
-  context.lineTo(-16, 43 - legSwing);
-  context.moveTo(8, 28);
-  context.lineTo(16, 43 + legSwing);
   context.stroke();
+
+  context.fillStyle = shadeColor(color, -0.45);
+  context.beginPath();
+  context.arc(-29, 18 + armSwing, 5, 0, Math.PI * 2);
+  context.arc(29, 18 - armSwing, 5, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = skinColor;
+  context.beginPath();
+  context.arc(0, -23, 18, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = hairColor;
+  context.beginPath();
+  context.arc(0, -30, 17, Math.PI, Math.PI * 2);
+  context.lineTo(17, -24);
+  context.quadraticCurveTo(2, -31, -17, -24);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = "rgba(255, 255, 255, 0.32)";
+  context.beginPath();
+  context.arc(-7, -28, 4, 0, Math.PI * 2);
+  context.fill();
 
   context.fillStyle = "#ffffff";
   context.beginPath();
-  context.arc(6, -26, inGame ? 4 : 5, 0, Math.PI * 2);
-  context.arc(6, -16, inGame ? 4 : 5, 0, Math.PI * 2);
+  context.arc(-6, -23, inGame ? 3 : 4, 0, Math.PI * 2);
+  context.arc(7, -23, inGame ? 3 : 4, 0, Math.PI * 2);
   context.fill();
+
+  context.fillStyle = "#111827";
+  context.beginPath();
+  context.arc(-5, -23, inGame ? 1.5 : 2, 0, Math.PI * 2);
+  context.arc(8, -23, inGame ? 1.5 : 2, 0, Math.PI * 2);
+  context.fill();
+
+  context.strokeStyle = "rgba(17, 24, 39, 0.55)";
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(-5, -13);
+  context.quadraticCurveTo(0, -10, 6, -13);
+  context.stroke();
+
+  context.restore();
 }
 
 function drawCobraBody(color: string, walkPhase: number): void {
@@ -6294,6 +6753,142 @@ function drawCharacterAccessory(name: CharacterName): void {
     context.fill();
   }
 
+  if (name === "Soldado") {
+    context.fillStyle = "#365314";
+    roundedRect(-18, -39, 36, 13, 5);
+    context.fill();
+    context.fillStyle = "#111827";
+    roundedRect(18, -6, 38, 11, 4);
+    context.fill();
+  }
+
+  if (name === "Medico") {
+    context.fillStyle = "#ffffff";
+    roundedRect(-16, -36, 32, 14, 5);
+    context.fill();
+    context.fillStyle = "#dc2626";
+    context.fillRect(-3, -34, 6, 10);
+    context.fillRect(-8, -30, 16, 4);
+  }
+
+  if (name === "Ingeniera") {
+    context.fillStyle = "#facc15";
+    roundedRect(-19, -40, 38, 14, 6);
+    context.fill();
+    context.fillStyle = "#111827";
+    roundedRect(22, 8, 26, 12, 4);
+    context.fill();
+  }
+
+  if (name === "Piloto") {
+    context.strokeStyle = "#e0f2fe";
+    context.lineWidth = 4;
+    context.beginPath();
+    context.arc(0, -23, 23, Math.PI * 1.05, Math.PI * 1.95);
+    context.stroke();
+    context.fillStyle = "rgba(14, 165, 233, 0.52)";
+    roundedRect(-17, -28, 34, 9, 4);
+    context.fill();
+  }
+
+  if (name === "Vaquero") {
+    context.fillStyle = "#78350f";
+    roundedRect(-22, -41, 44, 9, 4);
+    context.fill();
+    roundedRect(-12, -52, 24, 16, 5);
+    context.fill();
+    context.fillStyle = "#111827";
+    roundedRect(20, -8, 30, 10, 4);
+    context.fill();
+  }
+
+  if (name === "Pirata") {
+    context.fillStyle = "#111827";
+    context.beginPath();
+    context.arc(7, -23, 6, 0, Math.PI * 2);
+    context.fill();
+    context.strokeStyle = "#111827";
+    context.lineWidth = 3;
+    context.beginPath();
+    context.moveTo(-12, -31);
+    context.lineTo(20, -16);
+    context.stroke();
+    context.fillStyle = "#e5e7eb";
+    context.beginPath();
+    context.moveTo(22, 10);
+    context.quadraticCurveTo(48, 4, 54, -14);
+    context.quadraticCurveTo(42, 12, 22, 10);
+    context.fill();
+  }
+
+  if (name === "Gladiador" || name === "Centurion") {
+    context.fillStyle = name === "Centurion" ? "#fbbf24" : "#7f1d1d";
+    roundedRect(-18, -41, 36, 16, 6);
+    context.fill();
+    context.strokeStyle = "#e5e7eb";
+    context.lineWidth = 5;
+    context.beginPath();
+    context.moveTo(18, 18);
+    context.lineTo(52, -20);
+    context.stroke();
+    context.fillStyle = "rgba(229, 231, 235, 0.88)";
+    context.beginPath();
+    context.moveTo(-28, -8);
+    context.lineTo(-8, -20);
+    context.lineTo(7, -7);
+    context.lineTo(1, 15);
+    context.quadraticCurveTo(-14, 22, -28, -8);
+    context.fill();
+  }
+
+  if (name === "Boxeador") {
+    context.fillStyle = "#991b1b";
+    context.beginPath();
+    context.arc(-31, 18, 9, 0, Math.PI * 2);
+    context.arc(31, 18, 9, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  if (name === "Cazador") {
+    context.strokeStyle = "#422006";
+    context.lineWidth = 5;
+    context.beginPath();
+    context.moveTo(18, 18);
+    context.lineTo(56, -18);
+    context.stroke();
+    context.strokeStyle = "#e5e7eb";
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(48, -18);
+    context.lineTo(58, -18);
+    context.moveTo(56, -18);
+    context.lineTo(50, -24);
+    context.moveTo(56, -18);
+    context.lineTo(50, -12);
+    context.stroke();
+  }
+
+  if (name === "Alquimista") {
+    context.fillStyle = "#c4b5fd";
+    context.beginPath();
+    context.moveTo(28, -18);
+    context.lineTo(42, -18);
+    context.lineTo(48, 8);
+    context.quadraticCurveTo(35, 18, 22, 8);
+    context.closePath();
+    context.fill();
+    context.fillStyle = "#70e000";
+    context.fillRect(27, -2, 16, 9);
+  }
+
+  if (name === "Artillero") {
+    context.fillStyle = "#111827";
+    roundedRect(18, -11, 52, 18, 6);
+    context.fill();
+    context.fillStyle = "#94a3b8";
+    context.fillRect(57, -5, 16, 6);
+  }
+
   context.restore();
 }
 
@@ -6322,11 +6917,47 @@ function getUnlockedCharacterCount(): number {
 }
 
 function getTrophyUnlockedCharacterCount(): number {
-  return clamp(Math.floor(trophies / 100) + 1, 1, characters.length);
+  return clamp(Math.floor(getTotalTrophies() / 100) + 1, 1, characters.length);
 }
 
 function getRequiredTrophies(character: Character): number {
   return getCharacterRank(character.name) * 100;
+}
+
+function getCharacterTrophies(name: CharacterName): number {
+  return Math.max(0, characterTrophies.get(name) ?? 0);
+}
+
+function getCharacterPrestige(name: CharacterName): number {
+  return Math.floor(getCharacterTrophies(name) / characterPrestigeTrophies);
+}
+
+function getCharacterTrophyStatus(name: CharacterName): string {
+  const trophies = getCharacterTrophies(name);
+  const prestige = getCharacterPrestige(name);
+  if (prestige > 0) return `Prestigio ${prestige} · ${trophies} copas con ${name}`;
+  return `${trophies} copas con ${name}`;
+}
+
+function getMenuCharacterTrophyLabel(name: CharacterName): string {
+  const trophies = getCharacterTrophies(name);
+  const prestige = getCharacterPrestige(name);
+  if (prestige > 0) return `P${prestige} · ${trophies} copas`;
+  return `${trophies} copas`;
+}
+
+function getCompactCharacterProgress(name: CharacterName): string {
+  const prestige = getCharacterPrestige(name);
+  if (prestige > 0) return `Nv ${getCharacterLevel(name)}/${maxCharacterLevel} · P${prestige} · ${getCharacterTrophies(name)}`;
+  return `Nv ${getCharacterLevel(name)}/${maxCharacterLevel} · ${getCharacterTrophies(name)} copas`;
+}
+
+function getTotalTrophies(): number {
+  let total = 0;
+  for (const trophies of characterTrophies.values()) {
+    total += trophies;
+  }
+  return total;
 }
 
 function getCharacterLevel(name: CharacterName): number {
@@ -6443,7 +7074,40 @@ function drawTrophyCounter(): void {
   context.font = "800 15px Inter, system-ui, sans-serif";
   context.textAlign = "left";
   context.textBaseline = "middle";
-  context.fillText(`${trophies}`, trophyCounter.x + 42, trophyCounter.y + trophyCounter.height / 2);
+  context.fillText(`${getTotalTrophies()}`, trophyCounter.x + 42, trophyCounter.y + trophyCounter.height / 2);
+}
+
+function drawSelectedCharacterTrophyBadge(y: number): void {
+  const label = getMenuCharacterTrophyLabel(selectedCharacter.name);
+  context.font = "900 14px Inter, system-ui, sans-serif";
+  const badgeWidth = Math.max(112, Math.min(178, context.measureText(label).width + 56));
+  const badgeHeight = 32;
+  const badgeX = -badgeWidth / 2;
+  const badgeY = y - badgeHeight / 2;
+
+  context.fillStyle = "rgba(18, 24, 33, 0.86)";
+  roundedRect(badgeX, badgeY, badgeWidth, badgeHeight, 8);
+  context.fill();
+  context.strokeStyle = "rgba(247, 211, 107, 0.75)";
+  context.lineWidth = 2;
+  roundedRect(badgeX + 1, badgeY + 1, badgeWidth - 2, badgeHeight - 2, 7);
+  context.stroke();
+
+  context.fillStyle = "#f7d36b";
+  context.beginPath();
+  context.moveTo(badgeX + 18, badgeY + 8);
+  context.lineTo(badgeX + 30, badgeY + 8);
+  context.lineTo(badgeX + 27, badgeY + 20);
+  context.lineTo(badgeX + 21, badgeY + 20);
+  context.closePath();
+  context.fill();
+  context.fillRect(badgeX + 22, badgeY + 20, 4, 5);
+  context.fillRect(badgeX + 18, badgeY + 25, 12, 3);
+
+  context.fillStyle = "#ffffff";
+  context.textAlign = "left";
+  context.textBaseline = "middle";
+  context.fillText(label, badgeX + 42, badgeY + badgeHeight / 2);
 }
 
 function drawCoinCounter(): void {
@@ -6818,6 +7482,57 @@ function drawAmmoBars(fighter: Fighter, x: number, y: number, width: number): vo
 }
 
 function drawBullet(bullet: Bullet): void {
+  if (bullet.explosionRadius > 0) {
+    const lobHeight = getLobbedBulletHeight(bullet);
+    const drawX = bullet.position.x;
+    const drawY = bullet.position.y - lobHeight;
+    const shadowScale = isLobbedBullet(bullet) ? 1 - Math.sin(clamp(bullet.lobTime / bullet.lobDuration, 0, 1) * Math.PI) * 0.42 : 1;
+
+    context.save();
+    if (lobHeight > 0) {
+      context.fillStyle = "rgba(0, 0, 0, 0.26)";
+      context.beginPath();
+      context.ellipse(bullet.position.x, bullet.position.y + bullet.radius * 0.72, bullet.radius * 1.15 * shadowScale, bullet.radius * 0.48 * shadowScale, 0, 0, Math.PI * 2);
+      context.fill();
+    } else if (isLandedFuseBullet(bullet)) {
+      const fuseProgress = getFuseProgress(bullet);
+      const fuseColor = isDynamiteBomb(bullet) ? "239, 68, 68" : "182, 245, 66";
+      context.fillStyle = `rgba(${fuseColor}, 0.12)`;
+      context.strokeStyle = `rgba(${fuseColor}, 0.68)`;
+      context.lineWidth = 3;
+      context.beginPath();
+      context.arc(bullet.position.x, bullet.position.y, bullet.explosionRadius * (0.25 + fuseProgress * 0.75), 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+    }
+
+    context.fillStyle = "#1f2937";
+    context.beginPath();
+    context.arc(drawX, drawY, bullet.radius + 2, 0, Math.PI * 2);
+    context.fill();
+
+    context.fillStyle = bullet.color;
+    context.beginPath();
+    context.arc(drawX - bullet.radius * 0.2, drawY - bullet.radius * 0.2, bullet.radius, 0, Math.PI * 2);
+    context.fill();
+
+    context.strokeStyle = "#facc15";
+    context.lineWidth = 3;
+    context.lineCap = "round";
+    context.beginPath();
+    context.moveTo(drawX + bullet.radius * 0.55, drawY - bullet.radius * 0.65);
+    context.lineTo(drawX + bullet.radius * 1.15, drawY - bullet.radius * 1.25);
+    context.stroke();
+
+    context.fillStyle = "#ffffff";
+    context.globalAlpha = 0.5;
+    context.beginPath();
+    context.arc(drawX - bullet.radius * 0.45, drawY - bullet.radius * 0.45, Math.max(2, bullet.radius * 0.28), 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+    return;
+  }
+
   context.fillStyle = bullet.color;
   context.beginPath();
   context.arc(bullet.position.x, bullet.position.y, bullet.radius, 0, Math.PI * 2);
@@ -6841,6 +7556,11 @@ function drawAimLine(): void {
 
   if (isMeleeFighter(player)) {
     drawMeleeAimPreview(aim);
+    return;
+  }
+
+  if (player.name === "Alquimista" || player.name === "Dinamita") {
+    drawLobbedBombAimPreview(player, aim);
     return;
   }
 
@@ -6881,6 +7601,53 @@ function drawProjectileAimPreview(fighter: Fighter, aim: Vector): void {
     context.stroke();
     context.strokeStyle = "rgba(255, 255, 255, 0.28)";
     context.lineWidth = Math.max(14, fighter.bulletRadius * 2 + 8);
+  }
+  context.restore();
+}
+
+function drawLobbedBombAimPreview(fighter: Fighter, aim: Vector): void {
+  const bombSpeed = fighter.bulletSpeed * 0.82;
+  const bombDuration = 0.82;
+  const landingRange = bombSpeed * bombDuration;
+  const previewColor = fighter.name === "Dinamita" ? "239, 68, 68" : "182, 245, 66";
+  const explosionRadius = fighter.name === "Dinamita" ? 150 : 135;
+  const baseAngle = Math.atan2(aim.y, aim.x);
+  const middle = (fighter.bulletCount - 1) / 2;
+
+  context.save();
+  for (let index = 0; index < fighter.bulletCount; index += 1) {
+    const angle = baseAngle + (index - middle) * fighter.spread;
+    const direction = { x: Math.cos(angle), y: Math.sin(angle) };
+    const start = {
+      x: fighter.position.x + direction.x * (fighter.radius + 12),
+      y: fighter.position.y + direction.y * (fighter.radius + 12),
+    };
+    const landing = {
+      x: clamp(start.x + direction.x * landingRange, fighter.radius, world.width - fighter.radius),
+      y: clamp(start.y + direction.y * landingRange, fighter.radius, world.height - fighter.radius),
+    };
+
+    context.strokeStyle = `rgba(${previewColor}, 0.35)`;
+    context.lineWidth = 4;
+    context.setLineDash([10, 12]);
+    context.beginPath();
+    context.moveTo(start.x, start.y);
+    context.quadraticCurveTo((start.x + landing.x) / 2, (start.y + landing.y) / 2 - 92, landing.x, landing.y);
+    context.stroke();
+    context.setLineDash([]);
+
+    context.fillStyle = `rgba(${previewColor}, 0.16)`;
+    context.strokeStyle = `rgba(${previewColor}, 0.86)`;
+    context.lineWidth = 4;
+    context.beginPath();
+    context.arc(landing.x, landing.y, explosionRadius, 0, Math.PI * 2);
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = "rgba(255, 255, 255, 0.9)";
+    context.beginPath();
+    context.arc(landing.x, landing.y, 6, 0, Math.PI * 2);
+    context.fill();
   }
   context.restore();
 }
@@ -7253,9 +8020,9 @@ function getTrophyChange(placement: number): number {
 }
 
 function formatTrophyChange(change: number): string {
-  if (change > 0) return `Copas +${change}`;
-  if (change < 0) return `Copas ${change}`;
-  return "Copas +0";
+  if (change > 0) return `${selectedCharacter.name}: copas +${change}`;
+  if (change < 0) return `${selectedCharacter.name}: copas ${change}`;
+  return `${selectedCharacter.name}: copas +0`;
 }
 
 function getCamera(): Vector {
